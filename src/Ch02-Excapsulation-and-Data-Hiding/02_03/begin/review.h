@@ -20,6 +20,7 @@ public:
   void setText(const std::string &txt);
 
 private:
+  std::string validateAndTrim(const std::string &input, size_t maxLength, const std::string &fieldName) const;
   unsigned int rating;
   std::string title;
   std::string text;

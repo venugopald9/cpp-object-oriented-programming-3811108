@@ -6,6 +6,8 @@
 class Review
 {
 public:
+  Review(unsigned int r, const std::string& ti, const std::string& te);
+  ~Review();
   void displayDetails() const;
 
 private:

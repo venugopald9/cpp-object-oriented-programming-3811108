@@ -2,9 +2,9 @@
 
 Review::Review(unsigned int r, const std::string &t, const std::string &txt)
 {
-  rating = r;
-  title = t;
-  text = txt;
+  setRating(r);
+  setTitle(t);
+  setText(txt);
 }
 
 Review::~Review()
@@ -31,22 +31,23 @@ void Review::setRating(unsigned int r)
 
 void Review::setTitle(const std::string &t)
 {
-  if (t.empty())
-  {
-    throw std::invalid_argument("Title cannot be empty");
-  }
-
   // Trim if exceeds maximum length
-  title = t.length() > 128 ? t.substr(0, 128) : t;
+  title = validateAndTrim(t, 128, "Title");
 }
 
 void Review::setText(const std::string &txt)
 {
-  if (text.empty())
+  // Trim if exceeds maximum length
+  text = validateAndTrim(txt, 512, "Text");
+}
+
+std::string Review::validateAndTrim(const std::string &input, size_t maxLength, const std::string &fieldName) const
+{
+  if (input.empty())
   {
-    throw std::invalid_argument("Review text cannot be empty");
+    throw std::invalid_argument(fieldName + " cannot be empty");
   }
 
   // Trim if exceeds maximum length
-  text = txt.length() > 1024 ? txt.substr(0, 1024) : txt;
+  return input.length() > maxLength ? input.substr(0, maxLength) : input;
 }
