@@ -17,10 +17,11 @@ ProductReview::~ProductReview()
 
 void ProductReview::displayDetails() const
 {
+  std::cout << "time stamp: " << Review::timestamp << "\n" << sociable.getTimestamp() << std::endl;
   Review::displayDetails();
   std::cout << "Product ID: " << productId << "\n"
             << "Category: " << category << std::endl;
-  displaySocialStats();
+  sociable.displaySocialStats();
 }
 
 void ProductReview::setProductId(const std::string &id)

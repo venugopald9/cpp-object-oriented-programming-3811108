@@ -43,7 +43,7 @@ void Review::setText(const std::string &txt)
 
 std::string Review::validateAndTrim(const std::string &str,
                                     unsigned int maxLength,
-                                    const std::string &fieldName) const
+                                    const std::string &fieldName)
 {
   if (str.empty())
   {

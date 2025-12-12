@@ -20,6 +20,8 @@ void ProductReview::displayDetails() const
   Review::displayDetails();
   std::cout << "Product ID: " << productId << "\n"
             << "Category: " << category << std::endl;
+  std::cout << "Social Status: ";
+  Sociable::displaySocialStatus();
 }
 
 void ProductReview::setProductId(const std::string &id)

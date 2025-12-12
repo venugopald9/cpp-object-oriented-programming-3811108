@@ -12,6 +12,10 @@ int main()
                                               "Great for the price in comparison to higher priced fluke meters.",
                                               "PJ6JBG42557E1F560V7V",
                                               "Multi Testers");
+  productReview.like();
+  productReview.share();
+  productReview.addComment("I found this review very helpful.");
+  productReview.like();
   productReview.displayDetails();
 
   RestaurantReview restaurantReview = RestaurantReview(4,

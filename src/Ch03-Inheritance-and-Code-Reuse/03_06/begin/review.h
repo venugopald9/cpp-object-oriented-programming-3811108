@@ -2,6 +2,7 @@
 #define REVIEW_H
 
 #include <iostream>
+#include <ctime>
 
 class Review
 {
@@ -20,6 +21,7 @@ public:
   void setText(const std::string &txt);
 
 protected:
+  std::time_t timestamp;
   std::string validateAndTrim(const std::string &str,
                               unsigned int maxLength,
                               const std::string &fieldName) const;
