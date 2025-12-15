@@ -18,7 +18,8 @@ void Review::displayDetails() const
 {
   std::cout << "\nRating: " << rating << "/5\n"
             << "Title: " << title << "\n"
-            << "Text: " << text << std::endl;
+            << "Text: " << text << "\n"
+            << "sentiment score" << analyzeSentiment() << std::endl;
 }
 
 void Review::setRating(unsigned int r)

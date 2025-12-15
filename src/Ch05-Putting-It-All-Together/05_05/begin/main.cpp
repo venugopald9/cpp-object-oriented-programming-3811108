@@ -9,8 +9,8 @@ int main()
   std::cout << "Original text: '" << text << "'\n";
 
   CompositeProcessor composite;
-  composite.addProcessor(new WhitespaceProcessor()); // First, clean up spacing
-  composite.addProcessor(new UppercaseProcessor());  // Then convert to uppercase
+  composite.addProcessor(std::make_unique<WhitespaceProcessor>()); // First, clean up spacing
+  composite.addProcessor(std::make_unique<UppercaseProcessor>());  // Then convert to uppercase
 
   std::cout << "After composite processing: '"
             << composite.process(text) << "'\n";

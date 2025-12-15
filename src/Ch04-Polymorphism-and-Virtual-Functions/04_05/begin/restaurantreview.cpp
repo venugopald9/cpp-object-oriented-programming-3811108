@@ -1,4 +1,5 @@
 #include "restaurantreview.h"
+#include <cmath>
 
 RestaurantReview::RestaurantReview(unsigned int r,
                                    const std::string &t,
@@ -28,6 +29,13 @@ void RestaurantReview::displayDetails() const
   std::cout << "Cuisine: " << cuisine << "\n"
             << "Has Delivery: " << (hasDelivery ? "Yes" : "No") << "\n"
             << "Service rating: " << serviceRating << std::endl;
+}
+
+float RestaurantReview::analyzeSentiment() const
+{
+  float textSentiment = (float)rand() / RAND_MAX;
+  float sentiment = (textSentiment + (getRating() / 5.0)) / 2.0f;
+  return roundf(sentiment * 100) / 100; // Round to 2 decimal places
 }
 
 void RestaurantReview::setCuisine(const std::string &type)

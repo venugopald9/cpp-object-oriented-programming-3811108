@@ -1,4 +1,10 @@
-#include "datahandler.h"
+// #include "datahandler.h"
+#include "datamanager.h"
+#include "filereader.h"
+#include "dataprocessor.h"
+#include "dbwrapper.h"
+#include "logger.h"
+
 #include <fstream>
 
 int main()
@@ -14,23 +20,44 @@ int main()
     input << "Third line of data" << std::endl;
   }
 
-  // Run our demonstration
-  DataHandler handler;
+  // Run our demonstration *old functionality
+  // DataHandler handler;
 
-  // Try processing a file
+  FileReader *reader = new FileReader();
+  DataProcessor *processor = new DataProcessor();
+  DBWrapper *dbWrapper = new DBWrapper();
+  Logger *logger = new Logger();
+
+  // Create manager with injected dependencies
+  DataManager manager(reader, processor, dbWrapper, logger);
+
+
+  // Try processing a file *old functionality
+  // try
+  // {
+  //   // First operation: read from file
+  //   std::cout << "\nAttempting to read data..." << std::endl;
+  //   handler.readFromFile("input.txt");
+
+  //   // Second operation: process the data
+  //   std::cout << "\nProcessing data..." << std::endl;
+  //   handler.processData();
+
+  //   // Third operation: save results
+  //   std::cout << "\nSaving to database..." << std::endl;
+  //   handler.saveToDatabase();
+
+  //   std::cout << "\nAll operations completed successfully!" << std::endl;
+  // }
+  // catch (const std::exception &e)
+  // {
+  //   std::cout << "\nError occurred: " << e.what() << std::endl;
+  // }
+
   try
   {
-    // First operation: read from file
-    std::cout << "\nAttempting to read data..." << std::endl;
-    handler.readFromFile("input.txt");
-
-    // Second operation: process the data
-    std::cout << "\nProcessing data..." << std::endl;
-    handler.processData();
-
-    // Third operation: save results
-    std::cout << "\nSaving to database..." << std::endl;
-    handler.saveToDatabase();
+    // Process the file
+    manager.processFile("input.txt");
 
     std::cout << "\nAll operations completed successfully!" << std::endl;
   }

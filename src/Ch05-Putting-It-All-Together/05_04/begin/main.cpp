@@ -9,11 +9,18 @@ int main()
   std::cout << "Original text: '" << text << "'\n";
 
   // Use individual processors
-  UppercaseProcessor up;
-  std::cout << "After uppercase processing: '"
-            << up.process(text) << "'\n";
+  // UppercaseProcessor up;
+  // std::cout << "After uppercase processing: '"
+  //           << up.process(text) << "'\n";
 
-  WhitespaceProcessor wp;
-  std::cout << "After whitespace processing: '"
-            << wp.process(text) << "'\n";
+  // WhitespaceProcessor wp;
+  // std::cout << "After whitespace processing: '"
+  //           << wp.process(text) << "'\n";
+
+  // Use composite processor
+  CompositeProcessor composite;
+  composite.addProcessor(new WhitespaceProcessor());
+  composite.addProcessor(new UppercaseProcessor());
+
+  std::cout << "After composite processing: " << composite.process(text) << std::endl;
 }

@@ -3,28 +3,21 @@
 
 #include "textprocessor.h"
 #include <vector>
+#include <memory>
 
 class CompositeProcessor : public TextProcessor
 {
 public:
-  ~CompositeProcessor()
+  void addProcessor(std::unique_ptr<TextProcessor> processor)
   {
-    for (auto *proc : processors)
-    {
-      delete proc; // Clean up each processor
-    }
-  }
-
-  void addProcessor(TextProcessor *processor)
-  {
-    processors.push_back(processor);
+    processors.push_back(std::move(processor));
   }
 
 protected:
   std::string transform(const std::string &input) override
   {
     std::string result = input;
-    for (auto *proc : processors)
+    for (const auto& proc : processors)
     {
       result = proc->process(result);
     }
@@ -32,7 +25,7 @@ protected:
   }
 
 private:
-  std::vector<TextProcessor *> processors;
+  std::vector<std::unique_ptr<TextProcessor>> processors;
 };
 
 #endif

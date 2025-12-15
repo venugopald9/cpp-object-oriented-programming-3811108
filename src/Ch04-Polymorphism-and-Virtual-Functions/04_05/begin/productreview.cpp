@@ -1,4 +1,5 @@
 #include "productreview.h"
+#include <cmath>
 
 ProductReview::ProductReview(unsigned int r,
                              const std::string &t,
@@ -20,6 +21,13 @@ unsigned int ProductReview::getRating() const
 {
   // Verified purchases get a small rating boost
   return isVerified ? std::min(Review::getRating() + 1, 5u) : Review::getRating();
+}
+
+float ProductReview::analyzeSentiment() const
+{
+  float textSentiment = (float)rand() / RAND_MAX;
+  float sentiment = (textSentiment + (getRating() / 5.0)) / 2.0f;
+  return roundf(sentiment * 100) / 100; // Round to 2 decimal places
 }
 
 void ProductReview::displayDetails() const

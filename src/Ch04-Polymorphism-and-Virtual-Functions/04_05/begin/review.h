@@ -11,6 +11,8 @@ public:
   virtual ~Review();
 
   virtual void displayDetails() const;
+  virtual float analyzeSentiment() const = 0; // Pure virtual function
+
   virtual unsigned int getRating() const { return rating; }
   std::string getTitle() const { return title; }
   std::string getText() const { return text; }

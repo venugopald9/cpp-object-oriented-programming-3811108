@@ -8,7 +8,7 @@ class Review
 {
 public:
   Review(unsigned int r, const std::string &t, const std::string &txt);
-  ~Review();
+  virtual ~Review();
 
   virtual void displayDetails() const;
   virtual unsigned int getRating() const { return rating; }

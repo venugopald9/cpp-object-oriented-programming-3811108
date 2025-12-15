@@ -18,6 +18,7 @@ double calculateAverageRating(const std::vector<Review *> &reviews)
 
 int main()
 {
+  srand(time(0));
   // Create collections for reviews
   std::vector<Review *> reviews;
 
@@ -69,6 +70,7 @@ int main()
   for (const auto &review : reviews)
   {
     review->displayDetails();
+    std::cout << "Sentiment Score: " << review->analyzeSentiment() << std::endl;
     std::cout << "\n";
   }
 

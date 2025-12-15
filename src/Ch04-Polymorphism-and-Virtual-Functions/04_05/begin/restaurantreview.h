@@ -17,6 +17,7 @@ public:
   ~RestaurantReview();
   unsigned int getRating() const override;
   void displayDetails() const override;
+  float analyzeSentiment() const override;
 
   unsigned int getServiceRating() const { return serviceRating; }
   std::string getCuisine() const { return cuisine; }

@@ -18,6 +18,7 @@ public:
 
   unsigned int getRating() const override;
   void displayDetails() const override;
+  float analyzeSentiment() const override;
 
   std::string getProductId() const { return productId; }
   std::string getCategory() const { return category; }

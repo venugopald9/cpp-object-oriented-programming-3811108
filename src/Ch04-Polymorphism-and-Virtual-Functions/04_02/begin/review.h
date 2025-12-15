@@ -10,9 +10,9 @@ public:
   Review(unsigned int r, const std::string &t, const std::string &txt);
   ~Review();
 
-  void displayDetails() const;
+  virtual void displayDetails() const;
 
-  unsigned int getRating() const { return rating; }
+  virtual unsigned int getRating() const { return rating; }
   std::string getTitle() const { return title; }
   std::string getText() const { return text; }
 

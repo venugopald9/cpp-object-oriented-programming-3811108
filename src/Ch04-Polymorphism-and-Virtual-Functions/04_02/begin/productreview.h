@@ -16,9 +16,9 @@ public:
 
   ~ProductReview();
 
-  unsigned int getRating() const;
+  unsigned int getRating() const override;
   
-  void displayDetails() const;
+  void displayDetails() const override;
 
   std::string getProductId() const { return productId; }
   std::string getCategory() const { return category; }
